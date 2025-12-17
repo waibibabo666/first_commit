@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的艺术世界 | 个人作品集</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-palette"></i>
+            <span>艺术小站</span>
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-page="home">
+                <i class="fas fa-home"></i> 个人简介
+            </button>
+            <button class="nav-btn" data-page="gallery">
+                <i class="fas fa-images"></i> 作品集
+            </button>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="搜索作品名称...">
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="container">
+        <!-- 个人简介页面 -->
+        <section id="home-page" class="page active">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar">
+                        <img src="images/profile.jpg" alt="个人头像" id="profile-img">
+                        <div class="avatar-decor">
+                            <div class="decor-circle"></div>
+                            <div class="decor-circle"></div>
+                            <div class="decor-circle"></div>
+                        </div>
+                    </div>
+                    <h1>你好，我是<span class="highlight">艺术爱好者</span>！</h1>
+                    <p class="tagline">用画笔记录美好，用色彩温暖世界 🎨</p>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="about-section">
+                        <h2><i class="fas fa-heart"></i> 关于我</h2>
+                        <p>热爱绘画的在校学生，喜欢用卡通风格表达内心的情感。相信艺术能让生活变得更美好，每一幅作品都是心灵的对话。</p>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>专业</h3>
+                            <p>数字媒体艺术</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-paint-brush"></i>
+                            <h3>擅长风格</h3>
+                            <p>卡通插画、水彩</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-star"></i>
+                            <h3>艺术理念</h3>
+                            <p>简单·温暖·治愈</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>联系</h3>
+                            <p>art@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hobbies">
+                        <h2><i class="fas fa-magic"></i> 兴趣爱好</h2>
+                        <div class="hobby-tags">
+                            <span class="tag">水彩绘画</span>
+                            <span class="tag">数码板绘</span>
+                            <span class="tag">粘土手工</span>
+                            <span class="tag">绘本创作</span>
+                            <span class="tag">逛艺术展</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品集页面 -->
+        <section id="gallery-page" class="page">
+            <div class="gallery-header">
+                <h2><i class="fas fa-images"></i> 我的作品集</h2>
+                <p class="subtitle">点击作品查看详情，使用搜索框快速查找</p>
+            </div>
+            
+            <div class="filter-section">
+                <div class="filter-tags">
+                    <button class="filter-btn active" data-filter="all">全部作品</button>
+                    <button class="filter-btn" data-filter="卡通">卡通插画</button>
+                    <button class="filter-btn" data-filter="水彩">水彩绘画</button>
+                    <button class="filter-btn" data-filter="数码">数码创作</button>
+                </div>
+                <div class="results-count">
+                    找到 <span id="count">8</span> 件作品
+                </div>
+            </div>
+            
+            <div class="gallery-grid" id="artworks-grid">
+                <!-- 作品卡片将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="no-results" id="no-results">
+                <i class="fas fa-search"></i>
+                <p>没有找到相关作品，试试其他关键词吧~</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 作品详情弹窗 -->
+    <div class="modal" id="art-modal">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="作品大图">
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-desc"></p>
+                    <div class="modal-meta">
+                        <span><i class="fas fa-palette"></i> <span id="modal-type"></span></span>
+                        <span><i class="fas fa-calendar"></i> <span id="modal-date"></span></span>
+                        <span><i class="fas fa-heart"></i> <span id="modal-likes"></span> 喜欢</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer>
+        <p>© 2023 艺术小站 | 用色彩温暖世界</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-weixin"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
